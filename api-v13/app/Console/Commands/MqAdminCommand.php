@@ -12,9 +12,19 @@ use Illuminate\Console\Command;
 /**
  * 管理后台启动的 artisan 命令（`/v3/admin/command-runs`）的 worker：在子进程里执行，回写状态与输出。
  *
- * 一次只跑一条（prefetch 1），跑完才 ack。**只能跑一个**：启动时会把库里遗留的 running 行判为失败
- * （上一个 worker 中途死掉了，没人会再更新它们），两个 worker 会互相把对方正在跑的判掉。
- * 每周任务可能跑上几个小时，RabbitMQ 的 `consumer_timeout` 要比它长。
+ * 一次只跑一条（prefetch 1），跑完才 ack。每周任务可能跑上几个小时，RabbitMQ 的 `consumer_timeout` 要比它长。
+ *
+ * **只能跑一个 worker**，两个原因：
+ * 1. 启动时 {@see AdminCommandService::failAbandoned()} 把库里所有 running 行判为失败（假定是上一个 worker
+ *    死掉留下的）。第二个 worker 启动会把第一个正在跑的任务也判掉：后台显示失败而命令其实还在跑，
+ *    409 查重（只看 queued / running）也随之失效，同参数的任务能再排进来并发执行。
+ * 2. 409 只拦「命令 + 参数都相同」，参数不同的照常排队（如 book 1–217），前提是同一条命令的这些任务串行执行。
+ *    多个 worker 会让它们并发，而白名单里都是全库批处理，有的带断点缓存（opensearch:index-term、
+ *    app:upgrade-progress），并发会互相踩。
+ *
+ * TODO: 需要并发时改两处：
+ * - 「遗留」改用心跳判断：运行中定期更新 updated_at，超过一段时间没更新才算 worker 死了，不再启动时一刀切；
+ * - 同一条命令加锁（如 Redis 按命令名），同命令不论参数都不并发，不同命令可以并行。
  *
  * 不走队列直接跑一条（排查用）：`php artisan mq:admin.command --id=<启动记录 id>`。
  */

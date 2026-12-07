@@ -2,6 +2,7 @@
 
 namespace App\Services\V3;
 
+use App\Console\Commands\MqAdminCommand;
 use App\Exceptions\BusinessException;
 use App\Models\AdminCommandRun;
 use App\Services\UserService;
@@ -185,6 +186,9 @@ class AdminCommandService
 
     /**
      * worker 启动时调用：上一个 worker 留下的 running 行不会再有人更新，判为失败。
+     *
+     * 前提是只有一个 worker：有第二个时会把它正在跑的也判掉。原因与改成支持并发的 TODO 见
+     * {@see MqAdminCommand}。
      */
     public function failAbandoned(): int
     {
