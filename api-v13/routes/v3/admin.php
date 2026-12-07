@@ -13,6 +13,8 @@
 use App\Http\Controllers\V3\AdminAgentFeedbackController;
 use App\Http\Controllers\V3\AdminAgentRunController;
 use App\Http\Controllers\V3\AdminAgentStatsController;
+use App\Http\Controllers\V3\AdminCommandController;
+use App\Http\Controllers\V3\AdminCommandRunController;
 use App\Http\Controllers\V3\AdminCreditAccountController;
 use App\Http\Controllers\V3\AdminCreditAdjustmentController;
 use App\Http\Controllers\V3\AdminCreditLedgerController;
@@ -38,4 +40,10 @@ Route::prefix('admin')->as('admin.')->middleware(['auth.v3', 'auth.v3.admin'])->
     Route::get('credit-ledger', [AdminCreditLedgerController::class, 'index'])->name('credit-ledger.index');
     Route::post('credit-adjustments', [AdminCreditAdjustmentController::class, 'store'])->name('credit-adjustments.store');
     Route::post('credit-settlements', [AdminCreditSettlementController::class, 'store'])->name('credit-settlements.store');
+
+    // 后台启动 artisan 命令：白名单（mint.admin_commands）、启动记录；由 worker mq:admin.command 执行
+    Route::get('commands', AdminCommandController::class)->name('commands.index');
+    Route::get('command-runs', [AdminCommandRunController::class, 'index'])->name('command-runs.index');
+    Route::post('command-runs', [AdminCommandRunController::class, 'store'])->name('command-runs.store');
+    Route::get('command-runs/{run}', [AdminCommandRunController::class, 'show'])->name('command-runs.show')->whereUuid('run');
 });

@@ -98,4 +98,6 @@ return [
     'export_too_large' => '范围太大，无法导出。',
     'export_failed' => '文件生成失败，请稍后重试。',
     'export_offline_work_only' => '离线包只能按作品下载。',
+    'admin_command_active' => '相同参数的任务 :command 已在排队或运行中，请等它结束后再启动。',
+    'admin_command_queue_unavailable' => '任务队列不可用，命令没有排上，请稍后重试。',
 ];

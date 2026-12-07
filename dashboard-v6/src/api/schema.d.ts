@@ -7838,6 +7838,79 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v3/admin/command-runs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * 列出启动记录
+         * @description 最新的在前，不带命令输出（看输出取单条）。
+         *
+         *     实现：`V3\AdminCommandRunController@index`
+         */
+        get: operations["get_api_v3_admin_command_runs"];
+        put?: never;
+        /**
+         * 启动一条命令
+         * @description 命令须在白名单里（`GET /v3/admin/commands`），参数按白名单校验。建好后排队，由 worker 依次执行。
+         *     同一条命令、参数也完全相同的任务还在排队或运行时 409（参数不同的照常排队，如 book 1–217 逐个启动）。
+         *
+         *     实现：`V3\AdminCommandRunController@store`
+         */
+        post: operations["post_api_v3_admin_command_runs"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v3/admin/command-runs/{run}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * 查看一次启动
+         * @description 含命令输出的末尾（最多 64KB；运行中大约每 30 秒刷新一次）。
+         *
+         *     实现：`V3\AdminCommandRunController@show`
+         */
+        get: operations["get_api_v3_admin_command_runs_run_"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v3/admin/commands": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * 列出可以启动的命令
+         * @description 白名单里的全部命令与各自允许的参数，按配置顺序，不分页（只有十来条）。前端据此渲染启动表单。
+         *
+         *     实现：`V3\AdminCommandController@__invoke`
+         */
+        get: operations["get_api_v3_admin_commands"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v3/admin/credit-accounts": {
         parameters: {
             query?: never;
@@ -36379,6 +36452,289 @@ export interface operations {
             };
             401: components["responses"]["ProblemUnauthorized"];
             422: components["responses"]["ProblemValidation"];
+        };
+    };
+    get_api_v3_admin_command_runs: {
+        parameters: {
+            query?: {
+                /** @description 每页数量，最大 100 */
+                per_page?: number;
+                /** @description 命令名 */
+                "filter[command]"?: string;
+                /** @description 状态 */
+                "filter[status]"?: "queued" | "running" | "succeeded" | "failed";
+                /** @description 页码 */
+                page?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description 成功 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data?: {
+                            id?: string;
+                            command?: string;
+                            arguments?: {
+                                [key: string]: string;
+                            };
+                            options?: {
+                                [key: string]: unknown;
+                            };
+                            /** @enum {string} */
+                            status?: "queued" | "running" | "succeeded" | "failed";
+                            exit_code?: number | null;
+                            /** @description 仅在部分查询口径下返回。 */
+                            output?: string | null;
+                            operator?: {
+                                id?: string;
+                                nickName?: string;
+                                userName?: string;
+                                realName?: string;
+                                sn?: number;
+                                avatar?: string;
+                                roles?: string[];
+                            } | null;
+                            started_at?: string | null;
+                            finished_at?: string | null;
+                            created_at?: string;
+                            updated_at?: string;
+                        }[];
+                        meta?: components["schemas"]["PaginationMeta"];
+                    };
+                };
+            };
+            401: components["responses"]["ProblemUnauthorized"];
+            422: components["responses"]["ProblemValidation"];
+        };
+    };
+    post_api_v3_admin_command_runs: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** @description 命令名，如 opensearch:index-term */
+                    command: string;
+                    /** @description 位置参数 {名字: 值}，名字与类型见 `GET /v3/admin/commands` */
+                    arguments?: {
+                        [key: string]: string;
+                    };
+                    /** @description 选项 {名字: 值}；布尔选项传 true 表示带上开关 */
+                    options?: {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+        responses: {
+            /** @description 成功 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data?: {
+                            id?: string;
+                            command?: string;
+                            arguments?: {
+                                [key: string]: string;
+                            };
+                            options?: {
+                                [key: string]: unknown;
+                            };
+                            /** @enum {string} */
+                            status?: "queued" | "running" | "succeeded" | "failed";
+                            exit_code?: number | null;
+                            /** @description 仅在部分查询口径下返回。 */
+                            output?: string | null;
+                            operator?: {
+                                id?: string;
+                                nickName?: string;
+                                userName?: string;
+                                realName?: string;
+                                sn?: number;
+                                avatar?: string;
+                                roles?: string[];
+                            } | null;
+                            started_at?: string | null;
+                            finished_at?: string | null;
+                            created_at?: string;
+                            updated_at?: string;
+                        };
+                    };
+                };
+            };
+            /** @description 已排队 */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data?: {
+                            id?: string;
+                            command?: string;
+                            arguments?: {
+                                [key: string]: string;
+                            };
+                            options?: {
+                                [key: string]: unknown;
+                            };
+                            /** @enum {string} */
+                            status?: "queued" | "running" | "succeeded" | "failed";
+                            exit_code?: number | null;
+                            /** @description 仅在部分查询口径下返回。 */
+                            output?: string | null;
+                            operator?: {
+                                id?: string;
+                                nickName?: string;
+                                userName?: string;
+                                realName?: string;
+                                sn?: number;
+                                avatar?: string;
+                                roles?: string[];
+                            } | null;
+                            started_at?: string | null;
+                            finished_at?: string | null;
+                            created_at?: string;
+                            updated_at?: string;
+                        };
+                    };
+                };
+            };
+            401: components["responses"]["ProblemUnauthorized"];
+            /** @description 同命令同参数的任务还在排队或运行 */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            422: components["responses"]["ProblemValidation"];
+            /** @description 任务队列不可用，没有排上 */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    get_api_v3_admin_command_runs_run_: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                run: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description 成功 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data?: {
+                            id?: string;
+                            command?: string;
+                            arguments?: {
+                                [key: string]: string;
+                            };
+                            options?: {
+                                [key: string]: unknown;
+                            };
+                            /** @enum {string} */
+                            status?: "queued" | "running" | "succeeded" | "failed";
+                            exit_code?: number | null;
+                            /** @description 仅在部分查询口径下返回。 */
+                            output?: string | null;
+                            operator?: {
+                                id?: string;
+                                nickName?: string;
+                                userName?: string;
+                                realName?: string;
+                                sn?: number;
+                                avatar?: string;
+                                roles?: string[];
+                            } | null;
+                            started_at?: string | null;
+                            finished_at?: string | null;
+                            created_at?: string;
+                            updated_at?: string;
+                        };
+                    };
+                };
+            };
+            401: components["responses"]["ProblemUnauthorized"];
+            422: components["responses"]["ProblemValidation"];
+        };
+    };
+    get_api_v3_admin_commands: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description 成功 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data?: {
+                            name?: string;
+                            description?: string;
+                            /** @enum {string} */
+                            group?: "daily" | "weekly" | "other";
+                            arguments?: {
+                                name?: string;
+                                description?: string;
+                                /** @enum {string} */
+                                type?: "string" | "integer" | "boolean" | "date" | "enum";
+                                values?: string[] | null;
+                                required?: boolean;
+                                default?: string | null;
+                            }[];
+                            options?: {
+                                name?: string;
+                                description?: string;
+                                /** @enum {string} */
+                                type?: "string" | "integer" | "boolean" | "date" | "enum";
+                                values?: string[] | null;
+                                required?: boolean;
+                                default?: string | null;
+                            }[];
+                        }[];
+                        meta?: components["schemas"]["PaginationMeta"];
+                    };
+                };
+            };
+            401: components["responses"]["ProblemUnauthorized"];
         };
     };
     get_api_v3_admin_credit_accounts: {

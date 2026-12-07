@@ -65,6 +65,11 @@ docs/Model/GetApiV3AdminAgentStats200ResponseDataFeedbackReasonsInner.md
 docs/Model/GetApiV3AdminAgentStats200ResponseDataRange.md
 docs/Model/GetApiV3AdminAgentStats200ResponseDataSummary.md
 docs/Model/GetApiV3AdminAgentStats200ResponseDataToolsInner.md
+docs/Model/GetApiV3AdminCommandRuns200Response.md
+docs/Model/GetApiV3AdminCommandRuns200ResponseDataInner.md
+docs/Model/GetApiV3AdminCommands200Response.md
+docs/Model/GetApiV3AdminCommands200ResponseDataInner.md
+docs/Model/GetApiV3AdminCommands200ResponseDataInnerArgumentsInner.md
 docs/Model/GetApiV3AdminCreditAccounts200Response.md
 docs/Model/GetApiV3AdminCreditAccounts200ResponseDataInner.md
 docs/Model/GetApiV3AdminCreditLedger200Response.md
@@ -208,6 +213,8 @@ docs/Model/PatchApiV3GroupsGroupRequest.md
 docs/Model/PatchApiV3MeAgentThreadsThreadRequest.md
 docs/Model/PatchApiV3PasswordResetsTokenRequest.md
 docs/Model/PatchApiV3TermsTermRequest.md
+docs/Model/PostApiV3AdminCommandRuns200Response.md
+docs/Model/PostApiV3AdminCommandRunsRequest.md
 docs/Model/PostApiV3AdminCreditAdjustments200Response.md
 docs/Model/PostApiV3AdminCreditAdjustments200ResponseData.md
 docs/Model/PostApiV3AdminCreditAdjustments200ResponseMeta.md
@@ -347,6 +354,11 @@ lib/Model/GetApiV3AdminAgentStats200ResponseDataFeedbackReasonsInner.php
 lib/Model/GetApiV3AdminAgentStats200ResponseDataRange.php
 lib/Model/GetApiV3AdminAgentStats200ResponseDataSummary.php
 lib/Model/GetApiV3AdminAgentStats200ResponseDataToolsInner.php
+lib/Model/GetApiV3AdminCommandRuns200Response.php
+lib/Model/GetApiV3AdminCommandRuns200ResponseDataInner.php
+lib/Model/GetApiV3AdminCommands200Response.php
+lib/Model/GetApiV3AdminCommands200ResponseDataInner.php
+lib/Model/GetApiV3AdminCommands200ResponseDataInnerArgumentsInner.php
 lib/Model/GetApiV3AdminCreditAccounts200Response.php
 lib/Model/GetApiV3AdminCreditAccounts200ResponseDataInner.php
 lib/Model/GetApiV3AdminCreditLedger200Response.php
@@ -491,6 +503,8 @@ lib/Model/PatchApiV3GroupsGroupRequest.php
 lib/Model/PatchApiV3MeAgentThreadsThreadRequest.php
 lib/Model/PatchApiV3PasswordResetsTokenRequest.php
 lib/Model/PatchApiV3TermsTermRequest.php
+lib/Model/PostApiV3AdminCommandRuns200Response.php
+lib/Model/PostApiV3AdminCommandRunsRequest.php
 lib/Model/PostApiV3AdminCreditAdjustments200Response.php
 lib/Model/PostApiV3AdminCreditAdjustments200ResponseData.php
 lib/Model/PostApiV3AdminCreditAdjustments200ResponseMeta.php
@@ -627,6 +641,11 @@ test/Model/GetApiV3AdminAgentStats200ResponseDataSummaryTest.php
 test/Model/GetApiV3AdminAgentStats200ResponseDataTest.php
 test/Model/GetApiV3AdminAgentStats200ResponseDataToolsInnerTest.php
 test/Model/GetApiV3AdminAgentStats200ResponseTest.php
+test/Model/GetApiV3AdminCommandRuns200ResponseDataInnerTest.php
+test/Model/GetApiV3AdminCommandRuns200ResponseTest.php
+test/Model/GetApiV3AdminCommands200ResponseDataInnerArgumentsInnerTest.php
+test/Model/GetApiV3AdminCommands200ResponseDataInnerTest.php
+test/Model/GetApiV3AdminCommands200ResponseTest.php
 test/Model/GetApiV3AdminCreditAccounts200ResponseDataInnerTest.php
 test/Model/GetApiV3AdminCreditAccounts200ResponseTest.php
 test/Model/GetApiV3AdminCreditLedger200ResponseTest.php
@@ -770,6 +789,8 @@ test/Model/PatchApiV3GroupsGroupRequestTest.php
 test/Model/PatchApiV3MeAgentThreadsThreadRequestTest.php
 test/Model/PatchApiV3PasswordResetsTokenRequestTest.php
 test/Model/PatchApiV3TermsTermRequestTest.php
+test/Model/PostApiV3AdminCommandRuns200ResponseTest.php
+test/Model/PostApiV3AdminCommandRunsRequestTest.php
 test/Model/PostApiV3AdminCreditAdjustments200ResponseDataTest.php
 test/Model/PostApiV3AdminCreditAdjustments200ResponseMetaTest.php
 test/Model/PostApiV3AdminCreditAdjustments200ResponseTest.php

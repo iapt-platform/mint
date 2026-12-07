@@ -759,6 +759,12 @@ paths:
     $ref: ./resources/auto/v3-admin-agent-runs-run.yaml
   /v3/admin/agent-stats:
     $ref: ./resources/auto/v3-admin-agent-stats.yaml
+  /v3/admin/command-runs:
+    $ref: ./resources/auto/v3-admin-command-runs.yaml
+  '/v3/admin/command-runs/{run}':
+    $ref: ./resources/auto/v3-admin-command-runs-run.yaml
+  /v3/admin/commands:
+    $ref: ./resources/auto/v3-admin-commands.yaml
   /v3/admin/credit-accounts:
     $ref: ./resources/auto/v3-admin-credit-accounts.yaml
   /v3/admin/credit-adjustments:

@@ -98,4 +98,6 @@ return [
     'export_too_large' => 'This selection is too large to export.',
     'export_failed' => 'Generating the file failed. Please try again later.',
     'export_offline_work_only' => 'Offline packages are only available per work.',
+    'admin_command_active' => ':command is already queued or running with the same parameters. Wait for it to finish.',
+    'admin_command_queue_unavailable' => 'The task queue is unavailable; the command was not queued. Please try again later.',
 ];

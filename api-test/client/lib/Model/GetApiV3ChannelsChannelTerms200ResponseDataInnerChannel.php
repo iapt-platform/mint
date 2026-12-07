@@ -58,7 +58,11 @@ class GetApiV3ChannelsChannelTerms200ResponseDataInnerChannel implements ModelIn
      */
     protected static $openAPITypes = [
         'id' => 'string',
-        'name' => 'string'
+        'name' => 'string',
+        'type' => 'string',
+        'lang' => 'string',
+        'studio_id' => 'string',
+        'status' => 'int'
     ];
 
     /**
@@ -70,7 +74,11 @@ class GetApiV3ChannelsChannelTerms200ResponseDataInnerChannel implements ModelIn
      */
     protected static $openAPIFormats = [
         'id' => null,
-        'name' => null
+        'name' => null,
+        'type' => null,
+        'lang' => null,
+        'studio_id' => null,
+        'status' => null
     ];
 
     /**
@@ -80,7 +88,11 @@ class GetApiV3ChannelsChannelTerms200ResponseDataInnerChannel implements ModelIn
      */
     protected static array $openAPINullables = [
         'id' => false,
-        'name' => false
+        'name' => false,
+        'type' => false,
+        'lang' => false,
+        'studio_id' => false,
+        'status' => false
     ];
 
     /**
@@ -170,7 +182,11 @@ class GetApiV3ChannelsChannelTerms200ResponseDataInnerChannel implements ModelIn
      */
     protected static $attributeMap = [
         'id' => 'id',
-        'name' => 'name'
+        'name' => 'name',
+        'type' => 'type',
+        'lang' => 'lang',
+        'studio_id' => 'studio_id',
+        'status' => 'status'
     ];
 
     /**
@@ -180,7 +196,11 @@ class GetApiV3ChannelsChannelTerms200ResponseDataInnerChannel implements ModelIn
      */
     protected static $setters = [
         'id' => 'setId',
-        'name' => 'setName'
+        'name' => 'setName',
+        'type' => 'setType',
+        'lang' => 'setLang',
+        'studio_id' => 'setStudioId',
+        'status' => 'setStatus'
     ];
 
     /**
@@ -190,7 +210,11 @@ class GetApiV3ChannelsChannelTerms200ResponseDataInnerChannel implements ModelIn
      */
     protected static $getters = [
         'id' => 'getId',
-        'name' => 'getName'
+        'name' => 'getName',
+        'type' => 'getType',
+        'lang' => 'getLang',
+        'studio_id' => 'getStudioId',
+        'status' => 'getStatus'
     ];
 
     /**
@@ -252,6 +276,10 @@ class GetApiV3ChannelsChannelTerms200ResponseDataInnerChannel implements ModelIn
     {
         $this->setIfExists('id', $data ?? [], null);
         $this->setIfExists('name', $data ?? [], null);
+        $this->setIfExists('type', $data ?? [], null);
+        $this->setIfExists('lang', $data ?? [], null);
+        $this->setIfExists('studio_id', $data ?? [], null);
+        $this->setIfExists('status', $data ?? [], null);
     }
 
     /**
@@ -346,6 +374,114 @@ class GetApiV3ChannelsChannelTerms200ResponseDataInnerChannel implements ModelIn
             throw new \InvalidArgumentException('non-nullable name cannot be null');
         }
         $this->container['name'] = $name;
+
+        return $this;
+    }
+
+    /**
+     * Gets type
+     *
+     * @return string|null
+     */
+    public function getType()
+    {
+        return $this->container['type'];
+    }
+
+    /**
+     * Sets type
+     *
+     * @param string|null $type type
+     *
+     * @return self
+     */
+    public function setType($type)
+    {
+        if (is_null($type)) {
+            throw new \InvalidArgumentException('non-nullable type cannot be null');
+        }
+        $this->container['type'] = $type;
+
+        return $this;
+    }
+
+    /**
+     * Gets lang
+     *
+     * @return string|null
+     */
+    public function getLang()
+    {
+        return $this->container['lang'];
+    }
+
+    /**
+     * Sets lang
+     *
+     * @param string|null $lang lang
+     *
+     * @return self
+     */
+    public function setLang($lang)
+    {
+        if (is_null($lang)) {
+            throw new \InvalidArgumentException('non-nullable lang cannot be null');
+        }
+        $this->container['lang'] = $lang;
+
+        return $this;
+    }
+
+    /**
+     * Gets studio_id
+     *
+     * @return string|null
+     */
+    public function getStudioId()
+    {
+        return $this->container['studio_id'];
+    }
+
+    /**
+     * Sets studio_id
+     *
+     * @param string|null $studio_id studio_id
+     *
+     * @return self
+     */
+    public function setStudioId($studio_id)
+    {
+        if (is_null($studio_id)) {
+            throw new \InvalidArgumentException('non-nullable studio_id cannot be null');
+        }
+        $this->container['studio_id'] = $studio_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets status
+     *
+     * @return int|null
+     */
+    public function getStatus()
+    {
+        return $this->container['status'];
+    }
+
+    /**
+     * Sets status
+     *
+     * @param int|null $status status
+     *
+     * @return self
+     */
+    public function setStatus($status)
+    {
+        if (is_null($status)) {
+            throw new \InvalidArgumentException('non-nullable status cannot be null');
+        }
+        $this->container['status'] = $status;
 
         return $this;
     }
