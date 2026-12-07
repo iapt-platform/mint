@@ -325,6 +325,11 @@ function parseDocTags(array $tagLines): array
             'type' => normalizeType($type),
             'required' => $required,
         ];
+        // `array<string,string>`（标签里不能有空格）：键任意的对象，生成 additionalProperties
+        if (preg_match('/^array<string,(.+)>$/', $type, $mp)) {
+            $entry['type'] = 'object';
+            $entry['additionalProperties'] = mapValueSchema($mp[1]);
+        }
         if ($nullable) {
             $entry['nullable'] = true;
         }
@@ -356,6 +361,18 @@ function parseDocTags(array $tagLines): array
     }
 
     return $result;
+}
+
+/**
+ * 映射 `array<string, T>` 的值的 schema；T 是 mixed 时值不限类型（additionalProperties: true）。
+ *
+ * @return array<string, mixed>|true
+ */
+function mapValueSchema(string $valueType): array|bool
+{
+    $valueType = trim($valueType);
+
+    return strtolower($valueType) === 'mixed' ? true : phpTypeToSchema($valueType);
 }
 
 function normalizeType(string $type): string
@@ -706,6 +723,15 @@ function phpTypeToSchema(string $type): array
 
         return $schema;
     }
+    // 映射：array<string, T> → 键任意的对象（additionalProperties）；T 为 mixed 时值不限类型
+    if (preg_match('/^array\s*<\s*string\s*,(.+)>$/s', $type, $m)) {
+        $schema = ['type' => 'object', 'additionalProperties' => mapValueSchema($m[1])];
+        if ($nullable) {
+            $schema['nullable'] = true;
+        }
+
+        return $schema;
+    }
     // 列表：array<T> / T[] / list<T>
     if (preg_match('/^(?:array|list)\s*<(.+)>$/s', $type, $m)) {
         $args = splitTopLevel($m[1]);
@@ -938,6 +964,9 @@ function buildOperation(array $route, string $httpMethod): array
                 // `@bodyParam file file required …`：OpenAPI 3 里文件是 binary 字符串，整个请求体改成 multipart
                 $schema = ['type' => 'string', 'format' => 'binary'];
                 $multipart = true;
+            }
+            if (isset($doc['additionalProperties'])) {
+                $schema['additionalProperties'] = $doc['additionalProperties'];
             }
             if (! empty($doc['nullable'])) {
                 $schema['nullable'] = true;
