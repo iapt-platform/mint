@@ -41,7 +41,15 @@ php artisan mq:export.tipitaka
 # 队列 export_tipitaka_bulk：三藏下载，分类 / 整个 channel 打包（最大的 channel 约 4 分钟）
 php artisan mq:export.tipitaka --bulk
 
+# 队列 admin_command：管理后台（dashboard-v6 /admin/commands）启动的 artisan 命令，只能跑一个
+php artisan mq:admin.command
+
 ```
+
+`mq:admin.command` 在子进程里执行后台启动的命令（白名单见 `config/mint.php` 的 `mint.admin_commands`，
+下面的每日 / 每周任务，另有几条按需手工跑的数据升级），一次一条，运行中约每 30 秒把输出末尾（64KB）写回 `admin_command_runs`。
+**只能跑一个 worker**：启动时会把库里遗留的 running 行判为失败（上一个 worker 中途死掉了）。
+每周任务可能跑几个小时，同样要调大 RabbitMQ 的 `consumer_timeout`。
 
 三藏下载的两个 worker 要分开跑，打包才不会堵住单部作品。它们处理完一条才 ack。实测 cs6 整个 channel（282 部作品）的 html 打包 217 秒、zip 43.7 MiB、
 内存峰值 172 MB（2026-11-22，段落缓存全冷；阅读段落冷启动优化之前是 2286 秒）。
@@ -72,7 +80,8 @@ php artisan upgrade:dict.default.meaning
 php artisan upgrade:community.term zh-Hans
 
 # 导出离线数据
-php artisan export:offline lzma
+# 废弃 2026-12-07
+# php artisan export:offline lzma
 
 # AI 对话积分：把读经、编辑时长结算成积分。补齐上线以来所有漏结算的日子，
 # 漏跑几天都没关系，下次跑会补上；可重复执行，不会重复入账。
@@ -89,7 +98,8 @@ start at: Mon 16:00 UTC
 ```bash
 # update corpus
 # dir is option omit to storage/resources
-php artisan app:update-corpus --dir=***
+# 废弃 2026-12-07
+# php artisan app:update-corpus --dir=***
 
 # index tipitaka
 php artisan opensearch:index-tipitaka 0 --granularity=chapter

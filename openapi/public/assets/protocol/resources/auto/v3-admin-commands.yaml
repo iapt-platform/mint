@@ -1,0 +1,43 @@
+# 由 openapi/scripts/generate.php 生成，请勿手改；补充写到 overrides/v3-admin-commands.yaml
+get:
+  summary: 列出可以启动的命令
+  tags:
+    - admin
+  operationId: get_api_v3_admin_commands
+  description: |-
+    白名单里的全部命令与各自允许的参数，按配置顺序，不分页（只有十来条）。前端据此渲染启动表单。
+
+    实现：`V3\AdminCommandController@__invoke`
+  security:
+    -
+      bearerAuth: []
+  responses:
+    200:
+      description: 成功
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              data:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    name:
+                      type: string
+                    description:
+                      type: string
+                    group:
+                      type: string
+                      enum: [daily, weekly, other]
+                    arguments:
+                      type: array
+                      items: { type: object, properties: { name: { type: string }, description: { type: string }, type: { type: string, enum: [string, integer, boolean, date, enum] }, values: { type: array, items: { type: string }, nullable: true }, required: { type: boolean }, default: { type: string, nullable: true } } }
+                    options:
+                      type: array
+                      items: { type: object, properties: { name: { type: string }, description: { type: string }, type: { type: string, enum: [string, integer, boolean, date, enum] }, values: { type: array, items: { type: string }, nullable: true }, required: { type: boolean }, default: { type: string, nullable: true } } }
+              meta:
+                $ref: '../../main.yaml#/components/schemas/PaginationMeta'
+    401:
+      $ref: '../../main.yaml#/components/responses/ProblemUnauthorized'

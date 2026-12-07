@@ -207,7 +207,102 @@ return [
             // 三藏下载（/v3/tipitaka-exports）：单部作品 / 打包分开，worker：mq:export.tipitaka [--bulk]
             'export_tipitaka' => [],
             'export_tipitaka_bulk' => [],
+            // 管理后台启动的 artisan 命令（/v3/admin/command-runs），worker：mq:admin.command
+            'admin_command' => [],
         ],
+    ],
+    /*
+     * 管理后台可以启动的 artisan 命令（/v3/admin/command-runs）。不在这里的命令一律不能从后台启动。
+     * 命令与参数的说明取自命令自己的定义（signature）；这里只登记允许传哪些参数、各是什么类型：
+     *   type：string / integer / boolean（只用于选项，传 true 就带上这个开关）/ date（Y-m-d）/ enum（配 values）
+     *   rules：额外的校验规则（可选）
+     * 位置参数是否必填由命令定义决定；`AdminCommandCatalogTest` 守着这里与命令定义一致。
+     */
+    'admin_commands' => [
+        // 每日任务（documents/tasks.md）
+        'upgrade:dict.default.meaning' => [
+            'group' => 'daily',
+            'arguments' => ['word' => ['type' => 'string', 'rules' => ['max:255']]],
+        ],
+        'upgrade:community.term' => [
+            'group' => 'daily',
+            'arguments' => [
+                'lang' => ['type' => 'string', 'rules' => ['max:16', 'regex:/^[A-Za-z]{2,3}(-[A-Za-z]{2,4})?$/']],
+                'word' => ['type' => 'string', 'rules' => ['max:255']],
+            ],
+        ],
+        'credits:settle-activity' => [
+            'group' => 'daily',
+            'options' => ['date' => ['type' => 'date']],
+        ],
+        // 每周任务
+        'opensearch:index-tipitaka' => [
+            'group' => 'weekly',
+            'arguments' => ['book' => ['type' => 'integer', 'rules' => ['min:0', 'max:1000']]],
+            'options' => [
+                'para' => ['type' => 'integer', 'rules' => ['min:1']],
+                'channel' => ['type' => 'string', 'rules' => ['uuid']],
+                'granularity' => ['type' => 'enum', 'values' => ['all', 'chapter', 'paragraph']],
+                'summary' => ['type' => 'enum', 'values' => ['on', 'off']],
+                'resume' => ['type' => 'boolean'],
+                'test' => ['type' => 'boolean'],
+            ],
+        ],
+        'opensearch:index-term' => [
+            'group' => 'weekly',
+            'options' => [
+                'word' => ['type' => 'string', 'rules' => ['max:255']],
+                'fresh' => ['type' => 'boolean'],
+                'test' => ['type' => 'boolean'],
+            ],
+        ],
+        'upgrade:wbw.analyses' => [
+            'group' => 'weekly',
+            'arguments' => ['id' => ['type' => 'string', 'rules' => ['max:2000', 'regex:/^\d+(,\d+)*$/']]],
+        ],
+        'app:upgrade-progress' => [
+            'group' => 'weekly',
+            'options' => ['fresh' => ['type' => 'boolean']],
+        ],
+        'upgrade:chapter.dynamic.weekly' => [
+            'group' => 'weekly',
+            'options' => [
+                'book' => ['type' => 'integer', 'rules' => ['min:1', 'max:1000']],
+                'offset' => ['type' => 'integer', 'rules' => ['min:0']],
+                'test' => ['type' => 'boolean'],
+            ],
+        ],
+        // 其他：按需手工跑的数据升级
+        'upgrade:dict' => [
+            'group' => 'other',
+            'arguments' => ['uuid' => ['type' => 'string', 'rules' => ['uuid']]],
+            'options' => ['part' => ['type' => 'boolean']],
+        ],
+        'upgrade:palitext' => [
+            'group' => 'other',
+            'arguments' => [
+                'from' => ['type' => 'integer', 'rules' => ['min:1', 'max:1000']],
+                'to' => ['type' => 'integer', 'rules' => ['min:1', 'max:1000']],
+            ],
+        ],
+        'upgrade:related.paragraph' => [
+            'group' => 'other',
+            // --dump（整本书倒到 stdout）、--json=<路径>（往服务器写文件）不放开；--book 可重复，这里一次只给一本
+            'options' => [
+                'book' => ['type' => 'integer', 'rules' => ['min:1', 'max:1000']],
+                'check' => ['type' => 'boolean'],
+            ],
+        ],
+        'upgrade:palitexttag' => [
+            'group' => 'other',
+            'arguments' => ['book' => ['type' => 'integer', 'rules' => ['min:1', 'max:1000']]],
+        ],
+    ],
+    'admin_command' => [
+        // 输出只留末尾这么多字节
+        'output_tail_bytes' => 64 * 1024,
+        // 运行中每隔多少秒把输出写回库（前端 5 分钟轮询一次，没必要更勤）
+        'flush_every' => 30,
     ],
     /*
      * 三藏下载（/v3/tipitaka-exports）。生成好的文件以二进制存在 Redis 集群里（RedisCache::putBinary）。

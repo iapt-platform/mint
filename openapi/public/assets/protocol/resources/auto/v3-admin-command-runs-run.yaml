@@ -1,0 +1,81 @@
+# 由 openapi/scripts/generate.php 生成，请勿手改；补充写到 overrides/v3-admin-command-runs-run.yaml
+get:
+  summary: 查看一次启动
+  tags:
+    - admin
+  operationId: get_api_v3_admin_command_runs_run_
+  description: |-
+    含命令输出的末尾（最多 64KB；运行中大约每 30 秒刷新一次）。
+
+    实现：`V3\AdminCommandRunController@show`
+  security:
+    -
+      bearerAuth: []
+  parameters:
+    -
+      name: run
+      in: path
+      required: true
+      schema:
+        type: string
+  responses:
+    200:
+      description: 成功
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              data:
+                type: object
+                properties:
+                  id:
+                    type: string
+                  command:
+                    type: string
+                  arguments:
+                    type: object
+                    additionalProperties:
+                      type: string
+                  options:
+                    type: object
+                    additionalProperties: true
+                  status:
+                    type: string
+                    enum:
+                      - queued
+                      - running
+                      - succeeded
+                      - failed
+                  exit_code:
+                    type: integer
+                    nullable: true
+                  output:
+                    type: string
+                    nullable: true
+                    description: 仅在部分查询口径下返回。
+                  operator:
+                    type: object
+                    properties:
+                      id: { type: string }
+                      nickName: { type: string }
+                      userName: { type: string }
+                      realName: { type: string }
+                      sn: { type: integer }
+                      avatar: { type: string }
+                      roles: { type: array, items: { type: string } }
+                    nullable: true
+                  started_at:
+                    type: string
+                    nullable: true
+                  finished_at:
+                    type: string
+                    nullable: true
+                  created_at:
+                    type: string
+                  updated_at:
+                    type: string
+    401:
+      $ref: '../../main.yaml#/components/responses/ProblemUnauthorized'
+    422:
+      $ref: '../../main.yaml#/components/responses/ProblemValidation'

@@ -17,6 +17,7 @@ const UsersShow = lazy(() => import("../pages/admin/users/show"));
 const Invite = lazy(() => import("../pages/admin/invite"));
 const AiModels = lazy(() => import("../pages/admin/ai-models"));
 const Credits = lazy(() => import("../pages/admin/credits"));
+const Commands = lazy(() => import("../pages/admin/commands"));
 
 const adminRoutes: RouteObject[] = [
   { index: true, loader: () => redirect("/admin/stats/reading") },
@@ -58,6 +59,7 @@ const adminRoutes: RouteObject[] = [
   { path: "invite", Component: Invite, handle: { id: "admin.invite", crumb: "invite" } },
   { path: "ai-models", Component: AiModels, handle: { id: "admin.ai-models", crumb: "ai-models" } },
   { path: "credits", Component: Credits, handle: { id: "admin.credits", crumb: "credits" } },
+  { path: "commands", Component: Commands, handle: { id: "admin.commands", crumb: "commands" } },
 ];
 
 export default adminRoutes;

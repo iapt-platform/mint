@@ -7,6 +7,7 @@ import {
   ApiOutlined,
   BarChartOutlined,
   BookOutlined,
+  CodeOutlined,
   DashboardOutlined,
   DollarOutlined,
   FontSizeOutlined,
@@ -41,6 +42,7 @@ const MENU_PATHS = [
   "/admin/invite",
   "/admin/ai-models",
   "/admin/credits",
+  "/admin/commands",
 ];
 
 /**
@@ -102,6 +104,7 @@ const AdminLayout = () => {
         { key: "/admin/invite", icon: <MailOutlined />, label: link("/admin/invite", "admin.menu.invite") },
         { key: "/admin/ai-models", icon: <ApiOutlined />, label: link("/admin/ai-models", "admin.menu.ai-models") },
         { key: "/admin/credits", icon: <DollarOutlined />, label: link("/admin/credits", "admin.menu.credits") },
+        { key: "/admin/commands", icon: <CodeOutlined />, label: link("/admin/commands", "admin.menu.commands") },
       ],
     },
   ];
