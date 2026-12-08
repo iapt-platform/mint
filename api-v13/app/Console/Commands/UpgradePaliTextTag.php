@@ -16,7 +16,7 @@ class UpgradePaliTextTag extends Command
      *
      * @var string
      */
-    protected $signature = 'upgrade:palitexttag {book?}';
+    protected $signature = 'upgrade:palitexttag {--book=} {--data-path=}';
 
     /**
      * The console command description.
@@ -49,32 +49,29 @@ class UpgradePaliTextTag extends Command
         $startTime = time();
 
         // 载入csv数据
-        $csvFile = config('mint.path.pali_title').'/pali_text_tag.csv';
-        if (($fp = fopen($csvFile, 'r')) === false) {
-            $this->error('can not open csv file. filename='.$csvFile.PHP_EOL);
-            Log::error('can not open csv file. filename='.$csvFile);
+        if ($this->option('data-path')) {
+            $csvFile = $this->option('data-path');
+        } else {
+            $csvFile = config('mint.path.pali_title') . '/pali_text_tag.csv';
         }
-        Log::info('csv load:'.$csvFile);
+        if (($fp = fopen($csvFile, 'r')) === false) {
+            $this->error('can not open csv file. filename=' . $csvFile . PHP_EOL);
+            Log::error('can not open csv file. filename=' . $csvFile);
+        }
+        Log::info('csv load:' . $csvFile);
         $inputRow = 0;
         $tagCount = 0;
         while (($data = fgetcsv($fp, 0, ',')) !== false) {
             $inputRow++;
-            if ($inputRow % 100 == 0) {
-                $this->info($inputRow);
-            }
 
             // 略过第一行标题行
             if ($inputRow == 1) {
                 continue;
             }
-            /*测试第一行
-            if($inputRow > 2) {
-                break;
-            }
-            */
+
             $book = $data[0];
-            if (! empty($this->argument('book'))) {
-                if ($book != (int) $this->argument('book')) {
+            if (($this->option('book'))) {
+                if ($book != (int) $this->option('book')) {
                     continue;
                 }
             }
@@ -105,8 +102,8 @@ class UpgradePaliTextTag extends Command
             }
         }
         fclose($fp);
-        $this->info(" $inputRow para $tagCount tags  finished. in ".time() - $startTime.'s');
-        Log::info("$inputRow para $tagCount tags  finished. in ".time() - $startTime.'s');
+        $this->info(" $inputRow para $tagCount tags  finished. in " . time() - $startTime . 's');
+        Log::info("$inputRow para $tagCount tags  finished. in " . time() - $startTime . 's');
 
         return 0;
     }

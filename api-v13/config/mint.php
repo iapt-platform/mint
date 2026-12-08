@@ -295,7 +295,10 @@ return [
         ],
         'upgrade:palitexttag' => [
             'group' => 'other',
-            'arguments' => ['book' => ['type' => 'integer', 'rules' => ['min:1', 'max:1000']]],
+            'options' => [
+                'book' => ['type' => 'integer', 'rules' => ['min:1', 'max:1000']],
+                'data-path' => ['type' => 'string'],
+            ],
         ],
     ],
     'admin_command' => [
